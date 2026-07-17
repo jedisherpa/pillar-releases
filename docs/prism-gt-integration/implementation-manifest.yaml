@@ -1,0 +1,285 @@
+repository: jedisherpa/pillar-releases
+production_branch: main
+baseline_commit: dbe27fa209a48afe87e1ec906679c0dd383c1a4f
+target_role: proposed_as_a_distribution_point_for_pillar_release_artifacts_subject_to_owner_confirmation_this_role_is_not_proven_by_the_frozen_source
+workstreams:
+- id: ws-01-evidence-lock
+  name: Evidence lock at frozen commit
+  description: Confirm the tracked file inventory at jedisherpa/pillar-releases@dbe27fa209a48afe87e1ec906679c0dd383c1a4f
+    and record that only README.md and README.PRISM-GT-INTEGRATION.md exist.
+  owner_role: package_author
+  status: proposed
+- id: ws-02-package-authoring
+  name: Author the 11-file canonical package
+  description: Produce the nine Markdown files plus `implementation-manifest.yaml`
+    and `generation-metadata.json` for repository-docs/jedisherpa__pillar-releases/
+    and the target mirror at docs/prism-gt-integration/.
+  owner_role: package_author
+  status: proposed
+- id: ws-03-evidence-audit
+  name: Independent evidence audit
+  description: A role separate from the package author challenges every current-state
+    claim for citation to the frozen commit and every proposed claim for correct labeling.
+  owner_role: evidence_auditor
+  status: proposed
+- id: ws-04-publication
+  name: Publish documentation-only draft pull request
+  description: Create branch docs/prism-gt-integration in the target repository and
+    open a draft pull request containing exactly the eleven approved files.
+  owner_role: publisher
+  status: proposed
+- id: ws-05-remote-verification
+  name: Independent remote verification
+  description: Confirm branch, exact head, changed-file scope, blob hashes, and draft
+    state remotely.
+  owner_role: remote_verifier
+  status: proposed
+- id: ws-06-canonical-reconciliation
+  name: Canonical registry reconciliation
+  description: Record the repository, frozen commit, and draft PR URL in the canonical
+    registry. Status remains documentation_pending.
+  owner_role: canonical_maintainer
+  status: proposed
+milestones:
+- id: m1-package-ready-for-audit
+  exit_criteria:
+  - All nine Markdown files cite the frozen commit dbe27fa209a48afe87e1ec906679c0dd383c1a4f
+  - implementation-manifest.yaml is valid YAML and pins repository, branch, and commit
+- id: m2-audit-closed
+  exit_criteria:
+  - Zero blocking audit findings
+  - All non-observed claims labeled proposed
+- id: m3-draft-pr-open
+  exit_criteria:
+  - Branch docs/prism-gt-integration exists in the target repository
+  - Changed-file set equals the eleven approved paths
+  - Pull request is in draft state
+- id: m4-remote-verified
+  exit_criteria:
+  - Remote head matches the reviewed package head
+  - Blob hashes for the eleven files match
+- id: m5-canonical-recorded
+  exit_criteria:
+  - Canonical registry entry recorded
+  - Status remains documentation_pending
+dependencies: []
+contracts:
+- id: C1
+  name: Release-artifact distribution description
+  status: proposed
+  owner_decision_gate: jedisherpa/pillar-releases repository owner
+  producers_proposed:
+  - repository release process (not evidenced at frozen commit)
+  consumers_proposed:
+  - downstream Pillar or Prism GT documentation
+  approval_required: true
+  approved: false
+  locked: false
+  owner: jedisherpa/pillar-releases repository owner
+  producer:
+  - repository release process (not evidenced at frozen commit)
+  consumer:
+  - downstream Pillar or Prism GT documentation
+  protocol_or_payload: not_evidenced_from_frozen_source
+  security: not_evidenced_from_frozen_source; owner_decision_required
+  errors: not_evidenced_from_frozen_source
+  versioning: not_evidenced_from_frozen_source
+  approval_boundary: jedisherpa/pillar-releases repository owner
+- id: C2
+  name: Repository-role statement
+  status: proposed
+  owner_decision_gate: jedisherpa/pillar-releases repository owner
+  producers_proposed:
+  - repository README
+  consumers_proposed:
+  - Prism GT canonical documentation registry
+  approval_required: true
+  approved: false
+  locked: false
+  owner: jedisherpa/pillar-releases repository owner
+  producer:
+  - repository README
+  consumer:
+  - Prism GT canonical documentation registry
+  protocol_or_payload: not_evidenced_from_frozen_source
+  security: not_evidenced_from_frozen_source; owner_decision_required
+  errors: not_evidenced_from_frozen_source
+  versioning: not_evidenced_from_frozen_source
+  approval_boundary: jedisherpa/pillar-releases repository owner
+- id: C3
+  name: Prism GT canonical registry entry
+  status: proposed
+  owner_decision_gate: Prism GT canonical maintainer
+  producers_proposed:
+  - this documentation package
+  consumers_proposed:
+  - canonical registry
+  - independent remote verifier
+  approval_required: true
+  approved: false
+  locked: false
+  owner: Prism GT canonical maintainer
+  producer:
+  - this documentation package
+  consumer:
+  - canonical registry
+  - independent remote verifier
+  protocol_or_payload: not_evidenced_from_frozen_source
+  security: not_evidenced_from_frozen_source; owner_decision_required
+  errors: not_evidenced_from_frozen_source
+  versioning: not_evidenced_from_frozen_source
+  approval_boundary: Prism GT canonical maintainer
+test_gates:
+- id: t-file-set
+  description: Exactly eleven files exist under docs/prism-gt-integration/
+  status: proposed
+- id: t-frozen-commit-citation
+  description: Each Markdown file cites dbe27fa209a48afe87e1ec906679c0dd383c1a4f
+  status: proposed
+- id: t-yaml-valid
+  description: implementation-manifest.yaml parses as valid YAML
+  status: proposed
+- id: t-json-valid
+  description: generation-metadata.json parses as valid JSON
+  status: proposed
+- id: t-package-hash
+  description: package_sha256 matches the value in generation-metadata.json
+  status: proposed
+- id: t-scope-guard
+  description: Publication changed-file set equals the eleven approved paths
+  status: proposed
+- id: t-draft-state
+  description: Published pull request is in draft state
+  status: proposed
+approval_gates:
+- gate: repository_owner
+  required: true
+  granted: false
+  signed_decision_reference: null
+- gate: canonical_maintainer
+  required: true
+  granted: false
+  signed_decision_reference: null
+- gate: evidence_auditor
+  required: true
+  granted: false
+central_integration_repository: https://github.com/jedisherpa/Prism-GT-Broadcast-Integration/tree/7accbf747151db8412dcec325336ef64b53d93f9
+evidence_profile:
+  source_identity: jedisherpa/pillar-releases
+  role:
+    observed_summary: 'At the frozen commit the repository tracks only README.md and
+      README.PRISM-GT-INTEGRATION.md. No code, workflows, or release manifests are
+      present. The README states only: "Public downloads for Pillar".'
+    proposed_summary: Proposed as a distribution point for Pillar release artifacts,
+      subject to owner confirmation. This role is not proven by the frozen source.
+    explicit_non_roles:
+    - Not evidenced as a source-code library or SDK
+    - Not evidenced as a build or release pipeline
+    - Not evidenced as an API service
+    - Not evidenced as a schema or contract registry
+    - Not evidenced as a data or credential store
+  tests:
+    observed:
+      baseline: none_evidenced
+      note: The frozen source evidences no build, test, lint, or type-check command.
+    proposed:
+    - id: t-file-set
+      description: Exactly eleven files exist under docs/prism-gt-integration/
+      status: proposed
+    - id: t-frozen-commit-citation
+      description: Each Markdown file cites dbe27fa209a48afe87e1ec906679c0dd383c1a4f
+      status: proposed
+    - id: t-yaml-valid
+      description: implementation-manifest.yaml parses as valid YAML
+      status: proposed
+    - id: t-json-valid
+      description: generation-metadata.json parses as valid JSON
+      status: proposed
+    - id: t-package-hash
+      description: package_sha256 matches the value in generation-metadata.json
+      status: proposed
+    - id: t-scope-guard
+      description: Publication changed-file set equals the eleven approved paths
+      status: proposed
+    - id: t-draft-state
+      description: Published pull request is in draft state
+      status: proposed
+  approvals:
+    repository_owner:
+      required: true
+      granted: false
+      signed_decision_reference: null
+    canonical_maintainer:
+      required: true
+      granted: false
+      signed_decision_reference: null
+    evidence_auditor:
+      required: true
+      granted: false
+  canonical_repository_state:
+    registry_status: documentation_pending
+    promotion_blocked_until:
+    - m2-audit-closed
+    - m3-draft-pr-open
+    - m4-remote-verified
+    - m5-canonical-recorded
+  schema_version: '1.0'
+  canonical:
+    package_path: repository-docs/jedisherpa__pillar-releases/
+    target_repository_path: docs/prism-gt-integration/
+    target_branch: docs/prism-gt-integration
+    publication_endpoint: draft_pull_request
+  evidence:
+    tracked_files:
+    - README.md
+    - README.PRISM-GT-INTEGRATION.md
+    build_commands: []
+    test_commands: []
+    lint_commands: []
+    typecheck_commands: []
+    workflows: []
+    release_manifests: []
+    codeowners_file: null
+    license_file: null
+  commands:
+    observed_safe_repository_local: []
+    owner_supplied_commands_require_approval: true
+  references:
+  - https://github.com/jedisherpa/pillar-releases/blob/dbe27fa209a48afe87e1ec906679c0dd383c1a4f/README.md
+  - https://github.com/jedisherpa/pillar-releases/blob/dbe27fa209a48afe87e1ec906679c0dd383c1a4f/README.PRISM-GT-INTEGRATION.md
+  test_gates:
+  - id: t-file-set
+    description: Exactly eleven files exist under docs/prism-gt-integration/
+    status: proposed
+  - id: t-frozen-commit-citation
+    description: Each Markdown file cites dbe27fa209a48afe87e1ec906679c0dd383c1a4f
+    status: proposed
+  - id: t-yaml-valid
+    description: implementation-manifest.yaml parses as valid YAML
+    status: proposed
+  - id: t-json-valid
+    description: generation-metadata.json parses as valid JSON
+    status: proposed
+  - id: t-package-hash
+    description: package_sha256 matches the value in generation-metadata.json
+    status: proposed
+  - id: t-scope-guard
+    description: Publication changed-file set equals the eleven approved paths
+    status: proposed
+  - id: t-draft-state
+    description: Published pull request is in draft state
+    status: proposed
+  approval_gates:
+  - gate: repository_owner
+    required: true
+    granted: false
+    signed_decision_reference: null
+  - gate: canonical_maintainer
+    required: true
+    granted: false
+    signed_decision_reference: null
+  - gate: evidence_auditor
+    required: true
+    granted: false
+  production_branch: main
+  baseline_commit: dbe27fa209a48afe87e1ec906679c0dd383c1a4f
